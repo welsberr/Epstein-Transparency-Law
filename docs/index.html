@@ -1,26 +1,168 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Epstein-Transparency-Law</title>
+<title>Epstein files | Transparency laws and daily reports</title>
+<link rel="canonical" href="https://welsberr.github.io/Epstein-Transparency-Law/">
 <style>
-:root{color-scheme:light dark;--paper:#faf8f2;--ink:#152b37;--rule:#a7b3b4;--link:#11615f}
-@media(prefers-color-scheme:dark){:root{--paper:#13232c;--ink:#f5f1e8;--rule:#677a83;--link:#88dad3}}
-body{background:var(--paper);color:var(--ink);margin:clamp(2rem,10vw,7rem) auto;padding:0 6vw;max-width:48rem;font:1.1rem/1.5 system-ui}
-header{border-top:5px solid;padding:1.5rem 0 2rem;border-bottom:1px solid var(--rule)}
-h1{margin:0;font:normal clamp(1.7rem,6vw,3.5rem)/1.12 Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere}
-a{color:var(--link);text-underline-offset:.2em}
-h1 a{color:inherit;text-decoration:none}
-a:hover,a:focus-visible{text-decoration:underline}
-ol{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}
-li{padding:1rem 0;border-bottom:1px solid var(--rule)}
-footer{margin-top:2rem;font-size:.9rem}
+*{box-sizing:border-box}
+:root{--ink:#132e3b;--navy:#0f3040;--text:#304955;--teal:#006455;--gold:#d18a2b;--line:#d4dfdd;--paper:#f5f7f4;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--text);font:1.03rem/1.6 var(--sans)}
+a{color:var(--teal);text-underline-offset:.21em;text-decoration-thickness:.075em}
+a:focus-visible{outline:3px solid #bc6d07;outline-offset:4px}
+a:hover{color:#8d4a09}
+.wrap{width:min(1180px,90%);margin:auto}
+header{color:white;background:var(--navy);border-bottom:4px solid var(--gold)}
+header .wrap,.brand,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header .wrap{padding:1.05rem 0}
+.brand{font:700 1.17rem var(--serif);gap:.72rem}
+header a{color:#fff;font-size:.9rem;font-weight:600}
+header a:hover{color:#ffe5b0}
+.grid{display:grid;grid-template-columns:202px minmax(0,875px);gap:clamp(2rem,5vw,5rem);padding-block:clamp(2rem,4.5vw,4rem);align-items:start}
+aside{position:sticky;top:1.25rem;padding-block:1.2rem;border-block:1px solid var(--line);border-top:3px solid var(--gold)}
+aside p,.eyebrow,.edition time,.year{font:750 .76rem/1.45 var(--sans);text-transform:uppercase;letter-spacing:.115em;color:var(--teal);margin:0 0 .85rem}
+aside p{color:#536975;font-size:.7rem}
+nav{display:grid;gap:4px}
+nav a{color:var(--text);font-size:.94rem;padding:.55rem .75rem;border-left:3px solid transparent;text-decoration:none}
+nav a[aria-current],nav a:hover{border-color:var(--teal);background:#e1eeea;color:var(--navy);font-weight:650}
+main{min-width:0}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.025em;color:var(--ink);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.65rem,5.25vw,4.65rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.9rem,3.1vw,2.75rem);margin-bottom:1.35rem}
+h3{font-size:1.55rem;line-height:1.19}
+p{margin:.85rem 0 0;max-width:70ch}
+.lede{font-size:clamp(1.12rem,1.58vw,1.32rem);line-height:1.55;max-width:63ch;margin:1.25rem 0 0}
+section{scroll-margin-top:1rem}
+section+section{border-top:1px solid #bdcdca;padding-top:2.4rem;margin-top:2.75rem}
+#reports{margin-top:2rem;border:0;padding:0}
+#reports h2{font:700 .84rem var(--sans);text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+#reports h2:after{content:"";height:1px;background:var(--line);flex:1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.edition{position:relative;background:white;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:.35rem;padding:1.4rem 1.5rem 1.6rem}
+.edition:hover{border-color:var(--teal)}
+.edition time{display:block;padding-right:1.5rem;font-size:.78rem;letter-spacing:.08em}
+.edition a{color:var(--ink);text-decoration:none}
+.edition a:after{content:"";position:absolute;inset:0}
+.edition a:before{content:"→";font:1.4rem var(--sans);position:absolute;right:1.4rem;top:.9rem;color:var(--teal)}
+.edition a:hover{text-decoration:underline}
+.edition p{font-size:1rem;line-height:1.5}
+.track{padding-left:1.85rem;border-left:2px solid #b4cfca;margin:2rem 0 0 .45rem}
+.event{position:relative}
+.event+.event{margin-top:1.7rem}
+.year{margin:0 0 .4rem}
+.event:before{content:"";position:absolute;left:-2.36rem;top:.1em;width:.78rem;height:.78rem;border:2px solid var(--paper);border-radius:50%;background:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.callout{padding:1.4rem 1.7rem;background:#e4eeeb;border-left:4px solid var(--teal);margin-top:2rem}
+.callout p{margin-top:.5rem}
+details{border-top:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font-weight:680;color:var(--teal)}
+#sources ul{padding:0;list-style:none;margin:0}
+#sources li{padding:.7rem 0;border-top:1px solid var(--line)}
+#sources a{font-weight:620}
+footer{background:white;border-top:1px solid var(--line);font-size:.9rem}
+footer .wrap{padding:1.5rem 0;flex-wrap:wrap}
+@media(max-width:850px){
+.grid{display:block;padding-top:0}
+aside{z-index:2;background:var(--paper);top:0;border-top:0;padding:.4rem 0;margin:0 0 1.65rem}
+aside p{display:none}
+nav{display:flex;flex-wrap:wrap;gap:.12rem}
+nav a{padding:.42rem .48rem;font-size:.82rem;border-width:2px}
+section{scroll-margin-top:6.6rem}
+}
+@media(max-width:620px){
+.cards{grid-template-columns:1fr}
+.edition{padding:1.15rem 1.25rem}
+.brand{font-size:1.06rem}header .wrap{flex-wrap:wrap;gap:.5rem}
+header a{font-size:.81rem}
+h1{font-size:clamp(2.22rem,9vw,3rem)}
+h3{font-size:1.4rem}
+.callout{padding:1.15rem}
+section+section{margin-top:2rem;padding-top:1.75rem}
+}
+@media(max-width:470px){nav{display:grid;grid-template-columns:1.23fr 1fr .92fr}nav a{padding:.4rem .16rem;font-size:.76rem;letter-spacing:-.02em}nav a[aria-current]{font-weight:600}}
+@media print{header,aside,footer{display:none}.grid,.cards{display:block}.edition{break-inside:avoid}details>*{display:block}}
 </style>
-<header><h1><a href="./">Epstein-Transparency-Law</a></h1></header>
-<main><ol>
+</head>
+<body id="top">
+<header><div class="wrap"><div class="brand"><svg width="26" height="30" viewBox="0 0 26 30" fill="none" aria-hidden="true"><path d="M5 1h13l6 6v18H5z M18 1v7h6 M1 6v23h18" stroke="#f4cf86" stroke-width="1.7"/><path d="M9 12h11M9 16h11M9 20h7" stroke="white" stroke-width="1.7"/></svg>Epstein Files Transparency Acts</div><a href="#sources">Source documents</a></div></header>
+<div class="wrap grid">
+<aside><p>In this guide</p><nav aria-label="Sections">
+<a href="#overview" aria-current="location">Overview</a>
+<a href="#reports">Daily reports</a>
+<a href="#laws">The two laws</a>
+<a href="#access">Access and privacy</a>
+<a href="#methods">How we check</a>
+<a href="#sources">Sources</a>
+</nav></aside>
+<main>
+<section id="overview">
+<p class="eyebrow">Federal records · Public access</p>
+<h1>Who can get the Epstein files?</h1>
+<p class="lede">Congress ordered the Justice Department to release records about Jeffrey Epstein. A second law gives survivors and state officials a way to challenge what the department withheld. Follow the lawsuits, requests and releases in the daily reports.</p>
+</section>
+<section id="reports">
+<h2>Daily reports</h2>
+<div class="cards">
 <!-- dates -->
-<li><a href="2026-12-19/"><time datetime="2026-12-19">2026-12-19</time></a></li>
-</ol></main>
-<footer><a href="https://github.com/welsberr/Epstein-Transparency-Law">github.com/welsberr/Epstein-Transparency-Law</a></footer>
-</html>
+<article class="edition">
+<time datetime="2026-12-19">December 19, 2026</time>
+<h3><a href="2026-12-19/index.html">Oklahoma sues as California demands records</a></h3>
+<p>Oklahoma asked a federal judge to require an explanation for withheld records. California sought records tied to the state, including access to sensitive material for its attorney general.</p>
+</article>
+<article class="edition">
+<time datetime="2026-12-18">December 18, 2026</time>
+<h3><a href="2026-12-18/index.html">Two lawsuits seek disclosure and privacy safeguards</a></h3>
+<p>One survivor sought withheld files. In a separate suit, three survivors asked for an independent review of redactions. A congressional request raised a different question about access.</p>
+</article>
+</div>
+</section>
+<section id="laws">
+<p class="eyebrow">Legislative timeline</p>
+<h2>What changed under the two laws?</h2>
+<div class="track">
+<div class="event"><p class="year">November 19, 2025</p>
+<h3>Congress sets a deadline for public release</h3>
+<p>The Epstein Files Transparency Act gave the Justice Department 30 days to publish the unclassified records covered by the law in a searchable, downloadable form. It allowed the department to protect information that could identify victims.</p></div>
+<div class="event"><p class="year">December 17, 2026</p>
+<h3>Congress adds a way to enforce the law in court</h3>
+<p>Congress overrode a presidential veto to enact the Epstein Files Transparency Act II. Survivors and authorized state officials can sue the U.S. attorney general over alleged violations, including improper redactions and delays.</p></div>
+</div>
+</section>
+<section id="access">
+<h2>Who can see unredacted records?</h2>
+<div class="callout"><h3>What the seven days mean</h3>
+<p>When the attorney general receives a written request from a member of Congress, the law gives the department seven calendar days to provide that member with access to the requested records in full. That clock applies to congressional access. It sets no date for a public release.</p></div>
+<p>A member of Congress may see information that the department can withhold from the public to protect a survivor’s identity. That distinction matters when a request for access makes headlines.</p>
+</section>
+<section id="methods">
+<h2>How to read these reports</h2>
+<details open><summary>What counts as a change?</summary><p>A demand letter asks for action. A filed complaint brings a dispute to court. A judge’s order can require action. The reports distinguish each step and track whether the department actually releases records.</p></details>
+<details open><summary>What can a search miss?</summary><p>Each report states its cutoff in Eastern time. Court dockets and news coverage can lag. If a report could not confirm a filing by its cutoff, a later update may still find one.</p></details>
+<details open><summary>How are sources checked?</summary><p>OpenAI Codex assists with research and drafting. The review compares claims with the cited records and identifies reliance on news coverage when a filing is unavailable. CiteGeist checks bibliographic details. An uncertain match is excluded.</p></details>
+</section>
+<section id="sources">
+<h2>Source documents</h2>
+<p>Start with the statutes and filings below. Each daily report includes its own source list.</p>
+<ul>
+<li><a href="https://www.govinfo.gov/content/pkg/PLAW-119publ38/html/PLAW-119publ38.htm">2025 law · Public Law 119-38</a></li>
+<li><a href="https://www.govinfo.gov/content/pkg/BILLS-119hr185enr/html/BILLS-119hr185enr.htm">2026 law · H.R. 185, enrolled text</a></li>
+<li><a href="https://www.merkley.senate.gov/merkley-lujan-successfully-lead-override-of-trumps-veto-of-their-bipartisan-epstein-files-transparency-bill/">Senate sponsors · December 17 veto override</a></li>
+<li><a href="https://oklahoma.gov/content/dam/ok/en/oag/news-documents/2026/december/Drummond%20v%20Blanche%20-%20Complaint_filed.pdf">Oklahoma · Federal complaint, December 18</a></li>
+<li><a href="https://oag.ca.gov/system/files/attachments/press-docs/epstein-letter-finalredactedfinal-redated.pdf">California · Demand letter, December 18</a></li>
+<li><a href="https://www.axios.com/2026/12/17/epstein-files-veto-trump-congress-lawsuit-courts-victims">Axios · Disclosure and privacy lawsuits</a></li>
+<li><a href="https://oversightdemocrats.house.gov/imo/media/doc/2026-12-17garcialettertodojblanchereeftaiiveto.pdf">House Oversight · Rep. Garcia’s request</a></li>
+</ul>
+</section>
+</main></div>
+<footer><div class="wrap">Epstein Files Transparency Acts <a href="#top">Back to top ↑</a></div></footer>
+<script>
+const links=Array.from(document.querySelectorAll('nav a'));
+function current(){
+ const end=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;
+ const active=end?links[links.length-1]:links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=130).pop()||links[0];
+ for(const a of links)if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+}
+window.addEventListener('scroll',current,{passive:true});current();
+</script>
+</body></html>
